@@ -1,10 +1,17 @@
-# Array basics in Python
+# Arrays and matrices in Python
 
-[Open the practice notebook](Arrays_basics.ipynb) · [Browse all 14 exercises](#practice-questions) · [View a still image](assets/array.png)
+Practice 25 exercises across two Python notebooks. Open either notebook in Jupyter or VS Code and run the cells in order. Some exercises reuse variables from earlier cells.
+
+| Notebook | Topics | Exercises |
+|---|---|---|
+| [Basics](Arrays_basics.ipynb) | Traversal, rotation, searching and counting | [14 questions](#practice-questions) |
+| [Medium](Arrays_Medium.ipynb) | Hash maps, subarrays, greedy algorithms and matrices | [11 questions](#medium-exercises) |
+
+## How traversal works
 
 ![A pointer visits seven array elements from left to right. The running maximum starts at -15, rises to -3, then reaches -1 at index 5.](assets/traversal.gif)
 
-## How traversal works
+[View a still image](assets/array.png)
 
 The numbers in brackets are **indices**. The number inside each box is the **value** at that index. The pointer `i` visits each position once.
 
@@ -15,7 +22,6 @@ largest = arr[0]
 for i in range(1, len(arr)):
     if arr[i] > largest:
         largest = arr[i]
-
 
 print(largest)  # -1
 ```
@@ -28,7 +34,7 @@ At index `3`, the second `-3` ties the current maximum. At index `5`, `-1` takes
 
 ## Practice questions
 
-The questions follow the order of the [notebook](Arrays_basics.ipynb). The last column gives a quick way to check each result against the sample inputs.
+These questions follow the [basics notebook](Arrays_basics.ipynb). Use the last column to check your answers against the sample inputs.
 
 | # | Question | Approaches explored | Expected result |
 |---|---|---|---|
@@ -46,6 +52,24 @@ The questions follow the order of the [notebook](Arrays_basics.ipynb). The last 
 | 12 | Find the longest contiguous subarray with sum `k`. | Three nested loops, running sum for each start | Length 8 for `k = 3` |
 | 13 | Find the value that appears once when every other value appears twice. | XOR, frequency map, nested loops | `-9` |
 | 14 | Count the occurrences of each value. | `count()`, counting adjacent runs in sorted input | `2` occurs 3 times in the sorted sample |
+
+## Medium exercises
+
+The numbers match the [medium notebook](Arrays_Medium.ipynb), which skips 8 and 12.
+
+| # | Question | Approaches explored | Expected result |
+|---|---|---|---|
+| 01 | Find two indices whose values sum to the target. | Nested loops, sorted pairs with two pointers, dictionary | Indices `[2, 4]` give `2 + 11 = 13` |
+| 02 | Sort an array of zeros, ones and twos. | Bubble sort, Dutch national flag algorithm | `[0, 0, 0, 1, 1, 1, 2, 2, 2]` |
+| 03 | Find the value that occurs more than half the time. | Counting, frequency map, sorting, Boyer–Moore voting | `2` appears 5 times in 9 positions |
+| 04 | Find the maximum sum of a nonempty contiguous subarray. | Running sum, divide and conquer, Kadane’s algorithm, dynamic programming | `[4, -1, 2, 1]` sums to `6` |
+| 05 | Count contiguous subarrays with sum `k`. | Nested loops, running sum, prefix sums with a dictionary | 6 subarrays for `k = 3` |
+| 06 | Maximize profit by buying once and selling later. | Pairwise comparisons, tracking the lowest price so far | Buy at `1` and sell at `9` for a profit of `8` |
+| 07 | Alternate signs while preserving order within each sign. | Separate lists, direct placement, in-place rotation | `[1, -3, 5, -2, 2, -4, 7, -6]` |
+| 09 | Find values at least as large as every value to their right. | Suffix maxima, reverse scan | `[17, 5, 5, 2]` |
+| 10 | Find the longest sequence of consecutive integers. | Linear search, sorting, hash set | Length 7 from `-1` through `5` |
+| 11 | Zero each row and column containing an original zero. | Extra matrix, row and column markers, in-place markers | Rows 0 and 2 and columns 0 and 2 become zero |
+| 13 | Traverse a matrix in clockwise spiral order. | Visited matrix, recursion, four boundaries | Visit all 20 values, ending with `[7, 8, 9, 14, 13, 12]` |
 
 ## Cases to revisit
 
